@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.R.M. - Agência de Viagens</title>
+    <style>
+        :root {
+            --bg-dark: #0b1325;
+            --card-bg: #14213d;
+            --gold: #dfa855;
+            --gold-hover: #f3c274;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --green-success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, #070d1a 0%, var(--bg-dark) 100%);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo-title {
+            font-size: 2.8rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .slogan {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--gold);
+            margin: 35px 0 20px 0;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--gold);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(223, 168, 85, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .organograma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .member-card {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--gold);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .member-role {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .member-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            padding: 14px 28px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(223, 168, 85, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn:hover {
+            background-color: var(--gold-hover);
+            color: var(--bg-dark);
+            transform: scale(1.05);
+        }
+
+        /* MODAIS */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 480px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: var(--gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(223, 168, 85, 0.4);
+            background-color: var(--bg-dark);
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        /* RESUMO DO CHECKOUT */
+        .receipt-box {
+            background-color: var(--bg-dark);
+            border: 1px dashed var(--gold);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .receipt-total {
+            border-top: 1px solid rgba(223, 168, 85, 0.3);
+            padding-top: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--gold);
+        }
+
+        /* ESTRELAS (RATE US) */
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            direction: rtl;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 2.5rem;
+            color: #444;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: var(--gold);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo-title">S.R.M.</h1>
+        <p class="slogan">"Do sonho ao destino, te levamos ao paraíso"</p>
+    </header>
+
+    <div class="container">
+
+        <h2 class="section-title">Sobre Nós</h2>
+        <div class="card">
+            <p>A <strong>S.R.M.</strong> é uma agência de viagens especializada em transformar seus planos na viagem perfeita pelo Brasil. Oferecemos pacotes exclusivos, agendamento de voos e suporte completo para que você viaje sem preocupações.</p>
+        </div>
+
+        <h2 class="section-title">Nossos Serviços</h2>
+        <div class="services-grid">
+            <div class="card">
+                <h3>✈️ Agendamento de Voos</h3>
+                <p>Encontramos as melhores rotas e horários para o seu destino dos sonhos.</p>
+            </div>
+            <div class="card">
+                <h3>🏨 Pacotes Nacionais</h3>
+                <p>Hospedagem, passeios e transporte tudo planejado em um só lugar.</p>
+            </div>
+            <div class="card">
+                <h3>🛡️ Suporte Digital 24/7</h3>
+                <p>Sistemas modernos para garantir a segurança da sua reserva e dos seus dados.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Estrutura Organizacional</h2>
+        <div class="organograma-grid">
+            <div class="member-card">
+                <div class="member-role">Liderança Executiva</div>
+                <div>CEO & Recursos Humanos</div>
+                <div class="member-desc">Gestão geral e contratações</div>
+            </div>
+            <div class="member-card">
+                <div class="member-role">Tecnologia (T.I.)</div>
+                <div>Diretor de TI e Sistemas</div>
+                <div class="member-desc">Infraestrutura digital e desenvolvimento do site</div>
+            </div>
+            <div class="member-card">
+                <div class="member-role">Comunicação</div>
+                <div>Marketing & Mídias</div>
+                <div class="member-desc">Divulgação e identidade visual</div>
+            </div>
+            <div class="member-card">
+                <div class="member-role">Operacional</div>
+                <div>Gerente de Agendamentos</div>
+                <div class="member-desc">Coordenação de rotas e viagens</div>
+            </div>
+            <div class="member-card">
+                <div class="member-role">Apoio</div>
+                <div>Jovem Aprendiz</div>
+                <div class="member-desc">Suporte administrativo e operações</div>
+            </div>
+        </div>
+
+        <!-- BOTÕES DE AÇÃO -->
+        <div class="btn-container">
+            <button class="btn" onclick="abrirModal('modalOrcamento')">✈️ Fazer Orçamento Real</button>
+            <button class="btn btn-outline" onclick="abrirModal('modalContato')">📧 Fale Conosco</button>
+            <button class="btn btn-outline" onclick="abrirModal('modalRating')">⭐ Avalie o Site</button>
+        </div>
+
+        <footer>
+            <p>© 2026 S.R.M. Agência de Viagens — Mtec Administração 1º Ano</p>
+        </footer>
+
+    </div>
+
+    <!-- MODAL 1: ORÇAMENTO E CHECKOUT REALISTA -->
+    <div class="modal-overlay" id="modalOrcamento">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal('modalOrcamento')">&times;</span>
+            
+            <!-- ETAPA 1: SELEÇÃO -->
+            <div id="etapaSelecao">
+                <h3 style="color: var(--gold); margin-bottom: 15px;">Simulador de Viagens</h3>
+                <div class="form-group">
+                    <label>Selecione o Destino:</label>
+                    <select id="selectCidades" required><option value="">Carregando...</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Quantidade de Passageiros:</label>
+                    <input type="number" id="numPassageiros" min="1" max="10" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Incluir Hospedagem VIP (+ R$ 350/pax)?</label>
+                    <select id="selectHotel">
+                        <option value="sim">Sim, incluir Hotel Premium</option>
+                        <option value="nao">Não, apenas Voo</option>
+                    </select>
+                </div>
+                <button type="button" class="btn" style="width: 100%;" onclick="gerarOrcamento()">Calcular Orçamento</button>
+            </div>
+
+            <!-- ETAPA 2: CHECKOUT SIMULADO -->
+            <div id="etapaCheckout" style="display: none;">
+                <h3 style="color: var(--gold); margin-bottom: 5px;">Orçamento Gerado!</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Confira os detalhes e simule sua reserva:</p>
+
+                <div class="receipt-box">
+                    <div class="receipt-line"><span>Destino:</span> <strong id="resumoDestino" style="color: var(--gold);">---</strong></div>
+                    <div class="receipt-line"><span>Passageiros:</span> <span id="resumoQtd">1</span></div>
+                    <div class="receipt-line"><span>Passagem Aérea:</span> <span id="resumoVoo">R$ 0,00</span></div>
+                    <div class="receipt-line"><span>Hospedagem:</span> <span id="resumoHotel">R$ 0,00</span></div>
+                    <div class="receipt-line receipt-total"><span>Total Estimado:</span> <span id="resumoTotal">R$ 0,00</span></div>
+                </div>
+
+                <form onsubmit="finalizarCompraSimulada(event)">
+                    <div class="form-group">
+                        <label>Nome Completo do Titular:</label>
+                        <input type="text" placeholder="Ex: Professor da ETEC" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CPF (Apenas Simulação):</label>
+                        <input type="text" placeholder="000.000.000-00" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; background-color: var(--green-success); color: white;">💳 Confirmar Reserva Simulada</button>
+                    <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 10px; border-color: #666; color: #999;" onclick="voltarSelecao()">Voltar</button>
+                </form>
+            </div>
+
+            <!-- ETAPA 3: COMPROVANTE -->
+            <div id="etapaSucesso" style="display: none; padding: 15px 0;">
+                <span style="font-size: 3.5rem;">🎉</span>
+                <h3 style="color: var(--gold); margin-top: 10px;">Reserva Confirmada!</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin: 10px 0 20px 0;">
+                    Sua passagem fictícia para <strong id="destinoConfirmado" style="color: white;">---</strong> foi gerada com sucesso no sistema da S.R.M.!
+                </p>
+                <button class="btn" style="width: 100%;" onclick="irParaAvaliacao()">⭐ Avaliar nossa Agência</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL 2: FALE CONOSCO (COM SUA CHAVE REAL DO WEB3FORMS) -->
+    <div class="modal-overlay" id="modalContato">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal('modalContato')">&times;</span>
+            <h3 style="color: var(--gold); margin-bottom: 15px;">Entre em Contato</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+                Envie sua mensagem e nossa equipe receberá na mesma hora!
+            </p>
+
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="apikey" value="097f58cf-3483-4244-9a4b-2bd0bd1517bd">
+                <input type="hidden" name="subject" value="Nova Mensagem de Contato - Site SRM">
+                
+                <div class="form-group">
+                    <label>Seu E-mail:</label>
+                    <input type="email" name="email" placeholder="exemplo@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Sua Mensagem:</label>
+                    <textarea name="mensagem" rows="3" placeholder="Digite sua mensagem para a S.R.M..." required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Enviar Mensagem Real</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: RATE US (COM SUA CHAVE REAL DO WEB3FORMS) -->
+    <div class="modal-overlay" id="modalRating">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal('modalRating')">&times;</span>
+            <h3 style="color: var(--gold); margin-bottom: 10px;">Avalie a S.R.M.</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Sua opinião vai direto para a diretoria da agência!</p>
+            
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="apikey" value="097f58cf-3483-4244-9a4b-2bd0bd1517bd">
+                <input type="hidden" name="subject" value="Nova Avaliação (Rate Us) - Site SRM">
+
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="Nota" value="5 Estrelas" required><label for="star5">★</label>
+                    <input type="radio" id="star4" name="Nota" value="4 Estrelas"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="Nota" value="3 Estrelas"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="Nota" value="2 Estrelas"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="Nota" value="1 Estrela"><label for="star1">★</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" name="Comentario" placeholder="Deixe um comentário (opcional)...">
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Enviar Avaliação</button>
+            </form>
+        </div>
+    </div>
+
+        <script>
+        const cidades = [
+            { nome: "⭐ Cafelândia - SP (Sede Especial ETEC)", preco: 150 },
+            { nome: "Lins - SP", preco: 180 },
+            { nome: "Bauru - SP", preco: 220 },
+            { nome: "Rio de Janeiro - RJ", preco: 650 },
+            { nome: "Salvador - BA", preco: 890 },
+            { nome: "Gramado - RS", preco: 950 },
+            { nome: "Florianópolis - SC", preco: 780 }
+        ];
+
+        function carregarCidades() {
+            const select = document.getElementById('selectCidades');
+            select.innerHTML = '<option value="">Selecione um destino...</option>';
+            cidades.forEach((cidade, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${cidade.nome} - a partir de R$ ${cidade.preco}`;
+                select.appendChild(option);
+            });
+        }
+        carregarCidades();
+
+        function abrirModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function fecharModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        let destinoAtual = "";
+
+        function gerarOrcamento() {
+            const indexCidade = document.getElementById('selectCidades').value;
+            const qtd = parseInt(document.getElementById('numPassageiros').value) || 1;
+            const querHotel = document.getElementById('selectHotel').value;
+
+            if (indexCidade === "") {
+                alert("Por favor, escolha um destino primeiro!");
+                return;
+            }
+
+            const cidadeObj = cidades[indexCidade];
+            destinoAtual = cidadeObj.nome;
+
+            const precoVooTotal = cidadeObj.preco * qtd;
+            const precoHotelTotal = (querHotel === 'sim' ? 350 : 0) * qtd;
+            const totalGeral = precoVooTotal + precoHotelTotal;
+
+            // Preenche o recibo na tela
+            document.getElementById('resumoDestino').innerText = cidadeObj.nome;
+            document.getElementById('resumoQtd').innerText = `${qtd} pessoa(s)`;
+            document.getElementById('resumoVoo').innerText = `R$ ${precoVooTotal.toFixed(2)}`;
+            document.getElementById('resumoHotel').innerText = `R$ ${precoHotelTotal.toFixed(2)}`;
+            document.getElementById('resumoTotal').innerText = `R$ ${totalGeral.toFixed(2)}`;
+
+            // Troca de tela no modal
+            document.getElementById('etapaSelecao').style.display = 'none';
+            document.getElementById('etapaCheckout').style.display = 'block';
+        }
+
+        function voltarSelecao() {
+            document.getElementById('etapaCheckout').style.display = 'none';
+            document.getElementById('etapaSelecao').style.display = 'block';
+        }
+
+        function finalizarCompraSimulada(event) {
+            event.preventDefault();
+            document.getElementById('destinoConfirmado').innerText = destinoAtual;
+            document.getElementById('etapaCheckout').style.display = 'none';
+            document.getElementById('etapaSucesso').style.display = 'block';
+        }
+
+        function irParaAvaliacao() {
+            document.getElementById('etapaSucesso').style.display = 'none';
+            document.getElementById('etapaSelecao').style.display = 'block';
+            fecharModal('modalOrcamento');
+
+            setTimeout(() => { abrirModal('modalRating'); }, 300);
+        }
+    </script>
+
+</body>
+</html>
